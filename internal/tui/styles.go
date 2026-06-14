@@ -2,10 +2,10 @@ package tui
 
 import "github.com/charmbracelet/lipgloss"
 
-// A calm, moody palette fitting "Kage" (shadow): teal/sky accents on slate,
-// amber for emphasis. Deliberately not the purple-gradient-on-dark cliche.
+// A cyberpunk/neon palette fitting "Kage" (shadow): neon pink accents on slate,
+// amber for emphasis.
 var (
-	colAccent  = lipgloss.Color("#5EEAD4") // teal
+	colAccent  = lipgloss.Color("#FD4966") // neon pink
 	colAccent2 = lipgloss.Color("#38BDF8") // sky
 	colAmber   = lipgloss.Color("#FBBF24")
 	colGreen   = lipgloss.Color("#34D399")
@@ -17,9 +17,9 @@ var (
 )
 
 var (
-	styleTitle = lipgloss.NewStyle().Bold(true).Foreground(colAccent)
+	styleTitle = lipgloss.NewStyle().Bold(true).Foreground(colFaint)
 	styleKanji = lipgloss.NewStyle().Bold(true).Foreground(colAccent2)
-	styleTag   = lipgloss.NewStyle().Foreground(colFaint).Italic(true)
+	styleTag   = lipgloss.NewStyle().Foreground(colGreen)
 
 	styleHeading = lipgloss.NewStyle().Bold(true).Foreground(colText)
 	styleMuted   = lipgloss.NewStyle().Foreground(colMuted)
@@ -49,12 +49,14 @@ var (
 	styleStatusOff = lipgloss.NewStyle().Foreground(colRed).Bold(true)
 )
 
-// bannerLines is the startup splash logo ("KAGESUB", Calvin S figlet — box
-// drawing only, so it survives a double-quoted Go literal without escaping).
+// bannerLines is the startup splash logo
 var bannerLines = []string{
-	"╦╔═╔═╗╔═╗╔═╗╔═╗╦ ╦╔╗ ",
-	"╠╩╗╠═╣║ ╦╠═ ╚═╗║ ║╠╩╗",
-	"╩ ╩╩ ╩╚═╝╚═╝╚═╝╚═╝╚═╝",
+	"██╗  ██╗ █████╗  ██████╗ ███████╗███████╗██╗   ██╗██████╗",
+	"██║ ██╔╝██╔══██╗██╔════╝ ██╔════╝██╔════╝██║   ██║██╔══██╗",
+	"█████╔╝ ███████║██║  ███╗█████╗  ███████╗██║   ██║██████╔╝",
+	"██╔═██╗ ██╔══██║██║   ██║██╔══╝  ╚════██║██║   ██║██╔══██╗",
+	"██║  ██╗██║  ██║╚██████╔╝███████╗███████║╚██████╔╝██████╔╝",
+	"╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚══════╝ ╚═════╝ ╚═════╝",
 }
 
 // shell wraps a screen in consistent outer padding (esp-style chrome).

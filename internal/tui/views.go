@@ -266,7 +266,7 @@ func minInt(a, b int) int {
 func (m model) header() string {
 	var logo string
 	// Check if terminal is wide enough for the full ASCII art
-	bannerWidth := 21 // The banner is roughly 21 chars wide
+	bannerWidth := 59 // The banner is roughly 59 chars wide
 	if m.width == 0 || m.width >= bannerWidth+4 {
 		logo = styleBanner.Render(strings.Join(bannerLines, "\n"))
 	} else {
